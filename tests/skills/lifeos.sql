@@ -127,7 +127,7 @@ $f$ select lifeos.expense_create(jsonb_build_object('transaction_date', p_date, 
        'unit_price', p_total, 'line_total', p_total, 'category', 'food')))) $f$;
 
 -- 1. Section 4 Connect: named-parameter RPC calls in the schema lifeos, one jsonb value each ----------
--- Reading LifeOS Config from Google Drive (steps 1 to 6) is an Agent step. This test covers steps 8 and 9.
+-- Finding the LifeOS Config and connecting (steps 1 to 7) are Agent steps. This test covers steps 8 and 9.
 do $t$
 declare t constant text := 'connect_named_parameter_calls_return_one_jsonb';
   a jsonb; b jsonb; c jsonb;

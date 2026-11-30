@@ -1,7 +1,7 @@
 ---
 name: financial-records
 description: Runs the LifeOS Financial Records flows. Records Expenses from conversation or Receipts, classifies Expense Lines, records Refunds, corrects and deletes Expenses, and presents spending reports. Use when the user reports a purchase, uploads a Receipt or Invoice, reports money that came back, or asks how much was spent.
-compatibility: Requires the LifeOS Supabase functions in the schema lifeos and the LifeOS Config file in Google Drive. Load the lifeos entry Skill first.
+compatibility: Requires the LifeOS Supabase functions in the schema lifeos and the LifeOS Config. Load the lifeos entry Skill first.
 ---
 
 # Financial Records

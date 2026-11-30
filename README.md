@@ -1,8 +1,8 @@
 # LifeOS
 
-LifeOS is a personal operating system. This repo is the LifeOS Plugin, LifeOS V2 (version 2.0.0). It uses the same structure as the AI with ME Plugin (M-0022 D7).
+LifeOS is a personal operating system. This repo is the LifeOS Plugin, LifeOS V2 (version 2.1.0). It uses the same structure as the AI with ME Plugin (M-0022 D7).
 
-A runtime Agent, such as Claude or ChatGPT, loads the Plugin. It starts with the `lifeos` entry Skill, which connects to the LifeOS Supabase project through the Google Drive file LifeOS Config. The Module Skills then run Personal Records, Financial Records, Communication Assistant and Divination & Reflection through the Contract functions in the `lifeos` schema.
+A runtime Agent, such as Claude or ChatGPT, loads the Plugin. It starts with the `lifeos` entry Skill, which connects to the LifeOS Supabase project through the LifeOS Config. You provide the Config in any way, such as the Project instruction or CLAUDE.md. The LifeOS Config file in Google Drive is the fallback. The Module Skills then run Personal Records, Financial Records, Communication Assistant and Divination & Reflection through the Contract functions in the `lifeos` schema.
 
 One baseline SQL file builds the `lifeos` schema. The dev project holds no real data and is rebuilt from the baseline until LifeOS goes live.
 
@@ -33,7 +33,8 @@ In Claude Code:
 1. Create a Supabase project for your LifeOS data.
 2. Apply the baseline SQL to it, as described in the next section.
 3. Add `lifeos` to the project's Exposed schemas in the API settings.
-4. Install the Plugin and start a LifeOS conversation. On first use, the Agent asks for your Supabase project ID and creates the Google Drive file LifeOS Config.
+4. Give the Agent your Supabase project ID as `supabase_project_id: <ID>`, such as in the Project instruction or CLAUDE.md.
+5. Install the Plugin and start a LifeOS conversation. Without step 4, the Agent looks for the LifeOS Config file in Google Drive. When it finds no LifeOS Config, it asks for your project ID.
 
 ## Report a problem
 

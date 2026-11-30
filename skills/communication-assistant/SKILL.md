@@ -1,7 +1,7 @@
 ---
 name: communication-assistant
 description: Runs the LifeOS Communication Assistant. Covers Person, Group and Audience Profiles, Communication Rules and their resolution, message drafting, finalization and Message History. Use when the user asks for a message to someone, says NEW MESSAGE, or manages a communication Profile.
-compatibility: Requires the LifeOS Supabase functions in the lifeos schema and the LifeOS Config file from Google Drive. The entry Skill lifeos explains both.
+compatibility: Requires the LifeOS Supabase functions in the lifeos schema and the LifeOS Config. The entry Skill lifeos explains both.
 ---
 
 # Communication Assistant

@@ -1,7 +1,7 @@
 ---
 name: personal-records
 description: Runs the LifeOS Personal Records flows. Records and changes Schedules, repeating series, Events with Schedule actualisation, Observations and Notes, and amends or deletes them. Use when the user reports a plan, an occurrence, a measurement or state, a thought or feeling, or asks what happens today.
-compatibility: Requires the LifeOS Supabase functions in the schema lifeos and the LifeOS Config file in Google Drive. Load the lifeos entry Skill first.
+compatibility: Requires the LifeOS Supabase functions in the schema lifeos and the LifeOS Config. Load the lifeos entry Skill first.
 ---
 
 # Personal Records

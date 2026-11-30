@@ -1,7 +1,7 @@
 ---
 name: lifeos
-description: Starts every LifeOS request. Connects to the LifeOS Supabase functions through the LifeOS Config file and routes the request to its Module Skill. Also runs Subject, Record links, Remarks, Timeline, Subject questions, LifeOS Memory, Notebook and problem reports. Use whenever the user records, finds or asks about anything in LifeOS, or reports a LifeOS problem.
-compatibility: Requires the LifeOS Supabase functions in the schema lifeos and the LifeOS Config file in Google Drive, read through the host's Google Drive connector.
+description: Starts every LifeOS request. Connects to the LifeOS Supabase functions through the LifeOS Config and routes the request to its Module Skill. Also runs Subject, Record links, Remarks, Timeline, Subject questions, LifeOS Memory, Notebook and problem reports. Use whenever the user records, finds or asks about anything in LifeOS, or reports a LifeOS problem.
+compatibility: Requires the LifeOS Supabase functions in the schema lifeos and the LifeOS Config. The user provides the Config in any way, such as the Project instruction, CLAUDE.md or a prompt. The LifeOS Config file in Google Drive is the fallback.
 ---
 
 # LifeOS
@@ -21,7 +21,7 @@ The four User-Facing Modules each have their own Skill:
 
 This Skill owns the parts that every Module shares:
 
-1. Connection through the LifeOS Config file, and the user Subject (Section 4).
+1. Connection through the LifeOS Config, and the user Subject (Section 4).
 2. Request routing (Section 5).
 3. Subject, the shared continuing identity (Sections 6 to 9).
 4. Record links and Remarks (Sections 10 and 11).
@@ -56,31 +56,33 @@ Read the Contract for exact function names, fields, defaults and errors. Read th
 
 Purpose: reach the LifeOS functions on the user's Supabase project, and make sure the user Subject exists.
 
-Input: the LifeOS Config file in the user's Google Drive.
+Input: the LifeOS Config. The user provides it in any way, such as the Project instruction, CLAUDE.md, a prompt or a local file. The LifeOS Config file in the user's Google Drive is the fallback.
 
-The LifeOS Config file is a Google Docs file named exactly "LifeOS Config". It may be anywhere in the user's Google Drive. It holds one field per line, in the form `field: value`. It has these fields:
+The LifeOS Config has these fields:
 
 | Field | Need | Value |
 |---|---|---|
 | `supabase_project_id` | Required | The Supabase project ID, such as `vhdqadpeoyztrdpjkgvw`. |
 | `supabase_publishable_key` | Optional | A publishable key, only for a connection method that needs a key. |
 
-The file never holds a secret key or a service-role key.
+The LifeOS Config file is a Google Docs file named exactly "LifeOS Config". It may be anywhere in the user's Google Drive. It holds one field per line, in the form `field: value`.
+
+The Config never holds a secret key or a service-role key.
 
 Steps to connect:
 
-1. Search the user's Google Drive by name for "LifeOS Config". Use the host's Google Drive connector.
-2. Read the file content line by line. Ignore every line without a colon.
-3. Read the value of `supabase_project_id`.
-4. Read `supabase_publishable_key` only when your connection method needs a key (shared.md 1.2).
-5. When the file is missing or has no `supabase_project_id`, tell the user that LifeOS is not configured.
-6. Then ask the user for the Supabase project ID.
-7. Create the LifeOS Config file in the user's Google Drive with that ID, in the format above.
-   When the file exists without `supabase_project_id`, add the field to it.
-8. Use the ID for the connection.
-9. Choose a connection method, such as the platform's Supabase connector (shared.md 1.4).
-10. Call each function as an RPC function in the schema `lifeos`, with named parameters.
-11. Expect one `jsonb` value from every call.
+1. Use the Config that the user provided, when the conversation holds one. Go to step 6.
+2. Otherwise, when a Google Drive connector is available, search the user's Google Drive by name for "LifeOS Config". Otherwise, go to step 4.
+3. When the file exists, read it line by line. Ignore every line without a colon. When it holds `supabase_project_id`, go to step 6.
+4. When no Config holds a `supabase_project_id`, tell the user that LifeOS is not configured. Ask the user for the Supabase project ID.
+5. Keep the ID for later conversations:
+   - With a Google Drive connector, create the LifeOS Config file with that ID, in the format above.
+   - When the file exists without `supabase_project_id`, add the field to it.
+   - Without one, use the ID for this conversation. Tell the user to add `supabase_project_id: <ID>` to the Project instruction or CLAUDE.md for later conversations.
+6. Take `supabase_project_id` from the Config or from the user's answer. Read `supabase_publishable_key` only when your connection method needs a key (shared.md 1.2).
+7. Connect to the Supabase project with any available method (shared.md 1.4). Examples are the platform's Supabase connector and a tool on the local computer.
+8. Call each function as an RPC function in the schema `lifeos`, with named parameters.
+9. Expect one `jsonb` value from every call.
 
 Steps for the user Subject:
 
@@ -91,7 +93,7 @@ Steps for the user Subject:
 
 Every Record relates to the user, so the user Subject must exist. No wrong identity is possible for the user.
 
-Choices and approvals: the LifeOS Config file and the user Subject need no separate approval.
+Choices and approvals: the LifeOS Config and the user Subject need no separate approval.
 
 Outcome: every later flow calls the functions on the configured project and uses the user Subject.
 

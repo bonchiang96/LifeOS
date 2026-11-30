@@ -40,7 +40,7 @@ One row per business flow of every Skill. The flow lists come from the Skill aut
 
 | Skill | Skill section | KB section | Test |
 |---|---|---|---|
-| lifeos | 4 Connect to LifeOS | 3.1 | `connect_named_parameter_calls_return_one_jsonb` (steps 8 and 9; reading LifeOS Config from Google Drive, steps 1 to 6, is an Agent step) |
+| lifeos | 4 Connect to LifeOS | 3.1 | `connect_named_parameter_calls_return_one_jsonb` (steps 8 and 9; finding the LifeOS Config and connecting, steps 1 to 7, are Agent steps) |
 | lifeos | 4 Steps for the user Subject (M-0023 D3) | 6.8.2 | `user_subject_created_when_missing_then_reused_at_start` (missing: created with `is_user` true and no approval; exists: found and reused; asking the name is an Agent step) |
 | lifeos | 5 Route the request | 3.1, 4.3, 10.4 | `route_reads_memory_then_runs_each_module_and_links` |
 | lifeos | 6 Subject Discovery | 6.8, 6.8.1, 5.2 | `subject_discovery_candidate_confirmed_then_linked` (step 3 reads `subject_types` and `subject_tags` on first use, as notebook.md 3.1 returns them), `subject_discovery_no_match_creates_only_after_user_decides`, `subject_discovery_guidance_from_subject_types_and_subject_tags` (M-0023 D4: the guidance is the content of both Notebooks; its category and Tag narrow two same-name candidates) |

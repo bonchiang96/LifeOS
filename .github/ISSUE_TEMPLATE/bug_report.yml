@@ -51,4 +51,4 @@ body:
     id: plugin_version
     attributes:
       label: LifeOS Plugin version
-      placeholder: "2.0.0"
+      placeholder: "2.1.0"

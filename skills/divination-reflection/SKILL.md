@@ -1,7 +1,7 @@
 ---
 name: divination-reflection
 description: Runs LifeOS Divination & Reflection. Covers Story intake, the Storybook, question preparation, Tarot and I Ching interpretation, Reading saving and retrieval, and Reading follow-up Remarks. Use when the user tells a Story for divination, asks for a Tarot or I Ching Reading, or asks about a past Reading.
-compatibility: Requires the LifeOS Supabase functions in the lifeos schema and the LifeOS Config file from Google Drive. The entry Skill lifeos explains both.
+compatibility: Requires the LifeOS Supabase functions in the lifeos schema and the LifeOS Config. The entry Skill lifeos explains both.
 ---
 
 # Divination & Reflection
