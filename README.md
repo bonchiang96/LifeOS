@@ -1,6 +1,6 @@
 # LifeOS
 
-LifeOS is a personal operating system. This repo is the LifeOS Plugin, LifeOS V2 (version 2.1.0). It uses the same structure as the AI with ME Plugin (M-0022 D7).
+LifeOS is a personal operating system. This repo is the LifeOS Plugin, LifeOS V2 (version 2.1.1). It uses the same structure as the AI with ME Plugin (M-0022 D7).
 
 A runtime Agent, such as Claude or ChatGPT, loads the Plugin. It starts with the `lifeos` entry Skill, which connects to the LifeOS Supabase project through the LifeOS Config. You provide the Config in any way, such as the Project instruction or CLAUDE.md. The LifeOS Config file in Google Drive is the fallback. The Module Skills then run Personal Records, Financial Records, Communication Assistant and Divination & Reflection through the Contract functions in the `lifeos` schema.
 

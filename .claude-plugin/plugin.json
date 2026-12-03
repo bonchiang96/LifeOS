@@ -1,7 +1,7 @@
 {
   "name": "lifeos",
   "displayName": "LifeOS",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "LifeOS is a personal operating system. Its Skills run Personal Records, Financial Records, Communication Assistant and Divination & Reflection through the LifeOS Supabase functions. Requires the LifeOS Config, provided by the user or from Google Drive, and access to the LifeOS Supabase project.",
   "author": {
     "name": "Rocher Lee"

@@ -51,6 +51,7 @@ Read the Contract for exact function names, fields, defaults and errors. Read th
 8. A link that the user expresses clearly is made directly. Ask the user when a link is ambiguous.
 9. A business flow describes the normal path. You handle runtime problems and exceptions yourself.
 10. A user review loop may return to an earlier step until the user confirms.
+11. Before you answer any question related to LifeOS, call the Contract functions that read LifeOS data. Answer from what they return. This holds even when the conversation already holds an answer. It covers every Module and every kind of question, such as dates, Expenses, Stories and Schedules.
 
 ## 4. Connect to LifeOS
 

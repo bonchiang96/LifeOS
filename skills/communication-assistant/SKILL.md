@@ -1,7 +1,7 @@
 ---
 name: communication-assistant
 description: Runs the LifeOS Communication Assistant. Covers Person, Group and Audience Profiles, Communication Rules and their resolution, message drafting, finalization and Message History. Use when the user asks for a message to someone, says NEW MESSAGE, or manages a communication Profile.
-compatibility: Requires the LifeOS Supabase functions in the lifeos schema and the LifeOS Config. The entry Skill lifeos explains both.
+compatibility: Requires the LifeOS Supabase functions in the lifeos schema and the LifeOS Config. Load the lifeos entry Skill first.
 ---
 
 # Communication Assistant
@@ -11,6 +11,8 @@ compatibility: Requires the LifeOS Supabase functions in the lifeos schema and t
 Communication Assistant drafts send-ready messages for the user. It learns reusable Communication Rules from finalized messages.
 It also saves the Rule changes that the user asks for outside a message.
 It keeps the message and rule lifecycle taken over from V1.
+
+Use this Skill after the [lifeos](../lifeos/SKILL.md) entry Skill routes a Communication Assistant request.
 
 Use this Skill when the user:
 
